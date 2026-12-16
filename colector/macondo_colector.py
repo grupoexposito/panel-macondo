@@ -396,6 +396,10 @@ def main():
     for clave, var in (("shelly_servidor", "SHELLY_SERVIDOR"), ("shelly_clave", "SHELLY_CLAVE")):
         if os.environ.get(var):
             cfg[clave] = os.environ[var].strip()
+    srv = (cfg.get("shelly_servidor") or "").strip().rstrip("/")
+    if srv and not srv.startswith("http"):
+        srv = "https://" + srv
+    cfg["shelly_servidor"] = srv
     if not cfg.get("shelly_clave") or cfg.get("shelly_clave", "").startswith("PEGAR") or not cfg.get("shelly_servidor"):
         log("Pendiente de configurar: falta el servidor o la clave de Shelly (secretos SHELLY_SERVIDOR y SHELLY_CLAVE en GitHub).")
         return
