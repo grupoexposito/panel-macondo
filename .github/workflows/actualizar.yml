@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "panel-macondo"
           git config user.email "panel-macondo@users.noreply.github.com"
-          git add data.json colector/historico.json colector/estado.json
+          for f in data.json colector/historico.json colector/estado.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Datos $(date '+%d/%m/%Y %H:%M')"
           git push
