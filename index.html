@@ -500,7 +500,7 @@ function pantallaResumen(){
 
 // ---------- Datos en vivo: los publica el colector del PC cada 30 minutos ----------
 // data.json lo sube el colector junto a esta página. Si no se puede leer, se usan los datos incluidos en la página.
-const DATA_URL = 'data.json';
+const DATA_URLS = ['https://raw.githubusercontent.com/grupoexposito/panel-macondo/main/data.json', 'data.json'];
 function fusionar(base, nuevo){
  if(!nuevo || typeof nuevo!=='object') return base;
  const out = JSON.parse(JSON.stringify(base||{}));
@@ -526,12 +526,13 @@ function aplicarDatos(d){
  return true;
 }
 async function cargarDatos(){
- if(!DATA_URL) return false;
- try {
-  const r = await fetch(DATA_URL + (DATA_URL.includes('?')?'&':'?') + 't=' + Date.now(), {cache:'no-store'});
-  if(!r.ok) return false;
-  return aplicarDatos(await r.json());
- } catch(e) { return false; }
+ for (const u of DATA_URLS) {
+  try {
+   const r = await fetch(u + '?t=' + Date.now(), {cache:'no-store'});
+   if(r.ok) return aplicarDatos(await r.json());
+  } catch(e) {}
+ }
+ return false;
 }
 let refresco = null;
 function refrescar(){ cargarDatos().then(okd => { if(okd && ok) { try { render(); } catch(e) { console.error(e); } } }); }
