@@ -1,0 +1,390 @@
+{
+ "lectura": "16/12/2026, 20:03",
+ "equipos": [
+  [
+   "Solar A-B",
+   "Energía solar",
+   19.9,
+   "Midiendo",
+   0,
+   1
+  ],
+  [
+   "Solar C y D",
+   "Energía solar",
+   20.69,
+   "Midiendo",
+   0,
+   1
+  ],
+  [
+   "Amplificador ICT A y B",
+   "ICT y antenas",
+   9.2,
+   "Encendido",
+   0,
+   0
+  ],
+  [
+   "Amplificador ICT C y D",
+   "ICT y antenas",
+   1.7,
+   "En línea",
+   0,
+   1
+  ],
+  [
+   "Consumo luz urbanización",
+   "Alumbrado",
+   80.9,
+   "En línea",
+   1,
+   1
+  ],
+  [
+   "Luz urbanización",
+   "Alumbrado",
+   0,
+   "Encendida",
+   1,
+   1
+  ],
+  [
+   "Luz pista pádel",
+   "Alumbrado",
+   0,
+   "Encendida",
+   1,
+   1
+  ],
+  [
+   "Bomba achique",
+   "Bombas",
+   0,
+   "Parada",
+   0,
+   1
+  ],
+  [
+   "Bomba achique 2",
+   "Bombas",
+   0,
+   "Parada",
+   0,
+   1
+  ],
+  [
+   "Impulsor 1",
+   "Ventilación garaje",
+   0,
+   "Parado",
+   0,
+   0
+  ],
+  [
+   "Impulsor 1 entrada garaje -1",
+   "Ventilación garaje",
+   0,
+   "Parado",
+   0,
+   0
+  ],
+  [
+   "Impulsión 2",
+   "Ventilación garaje",
+   0,
+   "Parado",
+   0,
+   1
+  ],
+  [
+   "Impulsión 2 entrada garaje -1",
+   "Ventilación garaje",
+   0,
+   "Parado",
+   0,
+   1
+  ],
+  [
+   "Central de monóxido",
+   "CO e incendio",
+   null,
+   "Sin alarma",
+   0,
+   1
+  ],
+  [
+   "Central de monóxido 2",
+   "CO e incendio",
+   null,
+   "Sin alarma",
+   0,
+   1
+  ],
+  [
+   "Central de monóxido 3",
+   "CO e incendio",
+   null,
+   "Sin alarma",
+   0,
+   1
+  ],
+  [
+   "Central de monóxido 4",
+   "CO e incendio",
+   null,
+   "Sin alarma",
+   0,
+   1
+  ],
+  [
+   "Monóxido",
+   "CO e incendio",
+   null,
+   "Entrada en reposo",
+   0,
+   1
+  ],
+  [
+   "Monóxido 2",
+   "CO e incendio",
+   null,
+   "Entrada en reposo",
+   0,
+   1
+  ],
+  [
+   "Monóxido 3",
+   "CO e incendio",
+   null,
+   "Entrada en reposo",
+   0,
+   1
+  ],
+  [
+   "Incendio",
+   "CO e incendio",
+   0,
+   "Sin alarma",
+   1,
+   1
+  ],
+  [
+   "Incendio 2",
+   "CO e incendio",
+   0,
+   "Sin alarma",
+   1,
+   1
+  ],
+  [
+   "Complemento LoRa",
+   "Comunicaciones",
+   null,
+   "En línea",
+   1,
+   1
+  ],
+  [
+   "Complemento LoRa 2",
+   "Comunicaciones",
+   null,
+   "En línea",
+   0,
+   0
+  ]
+ ],
+ "solar": [
+  {
+   "bloque": "Bloques A y B",
+   "pot": 19.9,
+   "dev": 2276.02,
+   "imp": 16.56,
+   "fecha": "16/12/2026 20:03",
+   "fases": [
+    [
+     "L1",
+     7.36,
+     230.36
+    ],
+    [
+     "L2",
+     6.07,
+     229.89
+    ],
+    [
+     "L3",
+     6.47,
+     228.74
+    ]
+   ]
+  },
+  {
+   "bloque": "Bloques C y D",
+   "pot": 20.69,
+   "dev": 755.59,
+   "imp": 11.49,
+   "fecha": "16/12/2026 20:03",
+   "fases": [
+    [
+     "L1",
+     5.55,
+     226.29
+    ],
+    [
+     "L2",
+     8.2,
+     225.77
+    ],
+    [
+     "L3",
+     6.94,
+     224.88
+    ]
+   ]
+  }
+ ],
+ "meses": {
+  "2026": {
+   "AB": [
+    null,
+    null,
+    null,
+    1240,
+    5460,
+    5590,
+    5740,
+    4740,
+    3680,
+    2410,
+    1390,
+    573.37
+   ],
+   "CD": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    357.54,
+    232.16
+   ]
+  }
+ },
+ "consumos": {
+  "2026": {
+   "Alumbrado urbanización": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    7.44,
+    19.55,
+    16.12,
+    12.85
+   ],
+   "Pista de pádel": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    14.96,
+    28.54,
+    10.75,
+    6.71
+   ],
+   "ICT A y B": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    5.83,
+    6.53,
+    6.17,
+    3.06
+   ],
+   "ICT C y D": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.104,
+    0.058,
+    1.2,
+    0.56
+   ]
+  }
+ },
+ "bombas": [
+  {
+   "nombre": "Bomba de achique 1",
+   "zona": "Garaje -2",
+   "estado": "Parada · en línea",
+   "ok": true,
+   "kwh": {
+    "2026": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0.076,
+     1.24,
+     0.09
+    ]
+   }
+  },
+  {
+   "nombre": "Bomba de achique 2",
+   "zona": "Garaje -2",
+   "estado": "Parada · en línea",
+   "ok": true,
+   "kwh": {
+    "2026": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.78,
+     0.937,
+     12.67,
+     0.862
+    ]
+   }
+  }
+ ],
+ "mes_en_curso": {
+  "anio": 2026,
+  "mes": 11,
+  "hasta": "16/12/2026"
+ }
+}
