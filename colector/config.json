@@ -1,0 +1,201 @@
+{
+ "_instrucciones": "Sin claves: la clave de Shelly va en los secretos del repositorio (SHELLY_SERVIDOR y SHELLY_CLAVE). Aquí solo el ID de cada equipo.",
+ "umbral_wifi_dbm": -75,
+ "dispositivos": [
+  {
+   "id": "c8c9a33cd678",
+   "nombre": "Solar A-B",
+   "zona": "Energía solar",
+   "tipo": "solar",
+   "bloque": "AB",
+   "titulo": "Bloques A y B"
+  },
+  {
+   "id": "483fdac3e3aa",
+   "nombre": "Solar C y D",
+   "zona": "Energía solar",
+   "tipo": "solar",
+   "bloque": "CD",
+   "titulo": "Bloques C y D"
+  },
+  {
+   "id": "e4b32333aaac",
+   "nombre": "Amplificador ICT A y B",
+   "zona": "ICT y antenas",
+   "tipo": "consumo",
+   "serie": "ICT A y B"
+  },
+  {
+   "id": "dcda0cb3d4e8",
+   "nombre": "Amplificador ICT C y D",
+   "zona": "ICT y antenas",
+   "tipo": "consumo",
+   "serie": "ICT C y D"
+  },
+  {
+   "id": "3030f9e8b0f0",
+   "nombre": "Consumo luz urbanización",
+   "zona": "Alumbrado",
+   "tipo": "consumo",
+   "serie": "Alumbrado urbanización"
+  },
+  {
+   "id": "7c2c67695388",
+   "nombre": "Luz urbanización",
+   "zona": "Alumbrado",
+   "tipo": "rele",
+   "texto_on": "Encendida",
+   "texto_off": "Apagada"
+  },
+  {
+   "id": "98a31676e294",
+   "nombre": "Luz pista pádel",
+   "zona": "Alumbrado",
+   "tipo": "consumo",
+   "serie": "Pista de pádel",
+   "texto_on": "Encendida",
+   "texto_off": "Apagada"
+  },
+  {
+   "id": "3030f9e8c7f0",
+   "nombre": "Bomba achique",
+   "zona": "Bombas",
+   "tipo": "bomba",
+   "bomba": "Bomba de achique 1",
+   "ubicacion": "Garaje -2"
+  },
+  {
+   "id": "dcda0cb08904",
+   "nombre": "Bomba achique 2",
+   "zona": "Bombas",
+   "tipo": "bomba",
+   "bomba": "Bomba de achique 2",
+   "ubicacion": "Garaje -2"
+  },
+  {
+   "id": "d885ac0f4378",
+   "nombre": "Impulsor 1",
+   "zona": "Ventilación garaje",
+   "tipo": "rele",
+   "texto_on": "En marcha",
+   "texto_off": "Parado",
+   "canal": 0
+  },
+  {
+   "id": "d885ac0f4378",
+   "nombre": "Impulsor 1 entrada garaje -1",
+   "zona": "Ventilación garaje",
+   "tipo": "rele",
+   "texto_on": "En marcha",
+   "texto_off": "Parado",
+   "canal": 1
+  },
+  {
+   "id": "80b54e38088c",
+   "nombre": "Impulsión 2",
+   "zona": "Ventilación garaje",
+   "tipo": "rele",
+   "texto_on": "En marcha",
+   "texto_off": "Parado",
+   "canal": 0
+  },
+  {
+   "id": "80b54e38088c",
+   "nombre": "Impulsión 2 entrada garaje -1",
+   "zona": "Ventilación garaje",
+   "tipo": "rele",
+   "texto_on": "En marcha",
+   "texto_off": "Parado",
+   "canal": 1
+  },
+  {
+   "id": "80b54e2807a0",
+   "nombre": "Central de monóxido",
+   "zona": "CO e incendio",
+   "tipo": "central",
+   "texto_activa": "Alarma",
+   "texto_reposo": "Sin alarma",
+   "canal": 0
+  },
+  {
+   "id": "80b54e2807a0",
+   "nombre": "Central de monóxido 2",
+   "zona": "CO e incendio",
+   "tipo": "central",
+   "texto_activa": "Alarma",
+   "texto_reposo": "Sin alarma",
+   "canal": 1
+  },
+  {
+   "id": "80b54e2807a0",
+   "nombre": "Central de monóxido 3",
+   "zona": "CO e incendio",
+   "tipo": "central",
+   "texto_activa": "Alarma",
+   "texto_reposo": "Sin alarma",
+   "canal": 2
+  },
+  {
+   "id": "80b54e2807a0",
+   "nombre": "Central de monóxido 4",
+   "zona": "CO e incendio",
+   "tipo": "central",
+   "texto_activa": "Alarma",
+   "texto_reposo": "Sin alarma",
+   "canal": 3
+  },
+  {
+   "id": "ece334f70078",
+   "nombre": "Monóxido",
+   "zona": "CO e incendio",
+   "tipo": "entrada",
+   "canal": 0
+  },
+  {
+   "id": "ece334f70078",
+   "nombre": "Monóxido 2",
+   "zona": "CO e incendio",
+   "tipo": "entrada",
+   "canal": 1
+  },
+  {
+   "id": "ece334f70078",
+   "nombre": "Monóxido 3",
+   "zona": "CO e incendio",
+   "tipo": "entrada",
+   "canal": 2
+  },
+  {
+   "id": "80b54e390850",
+   "nombre": "Incendio",
+   "zona": "CO e incendio",
+   "tipo": "rele",
+   "texto_on": "Activado",
+   "texto_off": "Sin alarma",
+   "canal": 0
+  },
+  {
+   "id": "80b54e390850",
+   "nombre": "Incendio 2",
+   "zona": "CO e incendio",
+   "tipo": "rele",
+   "texto_on": "Activado",
+   "texto_off": "Sin alarma",
+   "canal": 1
+  },
+  {
+   "id": "80b54e390850",
+   "nombre": "Complemento LoRa",
+   "zona": "Comunicaciones",
+   "tipo": "otro",
+   "nota": "Complemento del equipo 80b54e390850 (se muestra en línea si su equipo lo está)"
+  },
+  {
+   "id": "d885ac0f4378",
+   "nombre": "Complemento LoRa 2",
+   "zona": "Comunicaciones",
+   "tipo": "otro",
+   "nota": "Complemento del equipo d885ac0f4378 (se muestra en línea si su equipo lo está)"
+  }
+ ]
+}
