@@ -397,8 +397,16 @@ def main():
         if os.environ.get(var):
             cfg[clave] = os.environ[var].strip()
     srv = (cfg.get("shelly_servidor") or "").strip().rstrip("/")
-    if srv and not srv.startswith("http"):
-        srv = "https://" + srv
+    # Se acepta el servidor aunque se haya pegado con texto de más (https://, rutas, espacios, "Servidor: ...").
+    import re
+    m = re.search(r"shelly-[0-9]+-[a-z]+\.shelly\.cloud", srv.lower())
+    if m:
+        srv = "https://" + m.group(0)
+    elif srv:
+        log("El secreto SHELLY_SERVIDOR no contiene una dirección del tipo shelly-NN-eu.shelly.cloud "
+            "(tiene %d caracteres). Cópielo de la app Shelly: Ajustes > Configuración de usuario > "
+            "Acceso y permisos > Clave de autorización de la nube (campo Servidor)." % len(srv))
+        sys.exit(1)
     cfg["shelly_servidor"] = srv
     if not cfg.get("shelly_clave") or cfg.get("shelly_clave", "").startswith("PEGAR") or not cfg.get("shelly_servidor"):
         log("Pendiente de configurar: falta el servidor o la clave de Shelly (secretos SHELLY_SERVIDOR y SHELLY_CLAVE en GitHub).")
