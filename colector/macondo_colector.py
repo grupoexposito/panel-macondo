@@ -225,6 +225,23 @@ def firmware_pendiente(st):
     return bool((st.get("update") or {}).get("has_update"))
 
 
+def de_canal(st, canal):
+    """Deja solo el canal indicado de un equipo de varios canales (switch:N, input:N, pm1:N; relays/inputs en Gen1)."""
+    if canal is None or not isinstance(st, dict):
+        return st or {}
+    out = {}
+    for k, v in st.items():
+        pref = k.split(":")[0]
+        if ":" in k and pref in ("switch", "input", "pm1", "cover", "light"):
+            if k == "%s:%d" % (pref, canal):
+                out[k] = v
+        elif k in ("relays", "inputs", "meters") and isinstance(v, list):
+            out[k] = v[canal:canal + 1]
+        else:
+            out[k] = v
+    return out
+
+
 # ---------------------------------------------------------------- Contadores mensuales
 
 def valor_mes(estado, did, contador, anio, mes, semilla):
@@ -262,8 +279,13 @@ def semilla_de(hist, grupo, anio, clave, mes):
 def recoger(cfg):
     disp = [d for d in cfg["dispositivos"] if d.get("id")]
     if not disp:
-        raise SystemExit("config.json no tiene ningún ID de equipo. Ejecute primero con --descubrir o cópielos desde la app.")
-    estados = shelly_estado(cfg, [d["id"] for d in disp])
+        log("Pendiente de configurar: config.json no tiene ningún ID de equipo. El panel sigue con los datos incluidos.")
+        return None
+    ids = []
+    for d in disp:
+        if d["id"] not in ids:
+            ids.append(d["id"])
+    estados = shelly_estado(cfg, ids)
     hist = leer_json(HISTORICO, {})
     estado = leer_json(ESTADO, {})
     ahora = datetime.now()
@@ -277,14 +299,16 @@ def recoger(cfg):
 
     for d in disp:
         dev = estados.get(d["id"]) or {}
-        st = dev.get("status") or {}
+        st = de_canal(dev.get("status") or {}, d.get("canal"))
         en_linea = bool(dev.get("online"))
         tipo = d.get("tipo", "otro")
-        w = potencia(st) if en_linea else None
+        w = potencia(st) if (en_linea and tipo in ("solar", "consumo", "bomba", "rele")) else None
         txt = "Sin conexión"
         if en_linea:
             if tipo == "solar":
                 txt = "Midiendo"
+            elif tipo == "otro":
+                txt = "En línea"
             elif tipo in ("entrada", "central"):
                 act = entrada_activa(st)
                 txt = d.get("texto_activa", "Entrada activa") if act else d.get("texto_reposo", "Entrada en reposo")
@@ -303,21 +327,21 @@ def recoger(cfg):
         if tipo == "solar":
             s = solar(st)
             bloque = d.get("bloque", "AB")
-            v = valor_mes(estado, d["id"], s["dev"], anio, mes, semilla_de(hist, "meses", anio, bloque, mes))
+            v = valor_mes(estado, d["id"] + "_" + str(d.get("canal", "")), s["dev"], anio, mes, semilla_de(hist, "meses", anio, bloque, mes))
             poner(meses, anio, bloque, mes, v)
             solar_bloques.append({"bloque": d.get("titulo", d["nombre"]), "pot": round(s["pot"], 2),
                                   "dev": round(s["dev"] or 0, 2), "imp": round(s["imp"] or 0, 2),
                                   "fecha": ahora.strftime("%d/%m/%Y %H:%M"), "fases": s["fases"]})
         elif d.get("serie"):
             serie = d["serie"]
-            v = valor_mes(estado, d["id"], energia_consumida_kwh(st), anio, mes, semilla_de(hist, "consumos", anio, serie, mes))
+            v = valor_mes(estado, d["id"] + "_" + str(d.get("canal", "")), energia_consumida_kwh(st), anio, mes, semilla_de(hist, "consumos", anio, serie, mes))
             poner(consumos, anio, serie, mes, v)
         if tipo == "bomba":
             nombre = d.get("bomba", d["nombre"])
             prev = bombas_hist.get(nombre, {})
             kwh = json.loads(json.dumps(prev.get("kwh") or {}))
             semilla = (kwh.get(str(anio)) or [None] * 12)[mes]
-            v = valor_mes(estado, d["id"], energia_consumida_kwh(st), anio, mes, semilla)
+            v = valor_mes(estado, d["id"] + "_" + str(d.get("canal", "")), energia_consumida_kwh(st), anio, mes, semilla)
             arr = kwh.setdefault(str(anio), [None] * 12)
             if v is not None:
                 arr[mes] = round(v, 3)
@@ -372,13 +396,16 @@ def main():
     for clave, var in (("shelly_servidor", "SHELLY_SERVIDOR"), ("shelly_clave", "SHELLY_CLAVE")):
         if os.environ.get(var):
             cfg[clave] = os.environ[var].strip()
-    if not cfg.get("shelly_clave") or cfg.get("shelly_clave", "").startswith("PEGAR"):
-        raise SystemExit("Falta la clave de Shelly (secreto SHELLY_CLAVE en GitHub o shelly_clave en config.json).")
+    if not cfg.get("shelly_clave") or cfg.get("shelly_clave", "").startswith("PEGAR") or not cfg.get("shelly_servidor"):
+        log("Pendiente de configurar: falta el servidor o la clave de Shelly (secretos SHELLY_SERVIDOR y SHELLY_CLAVE en GitHub).")
+        return
     if "--descubrir" in sys.argv:
         descubrir(cfg)
         return
     try:
         datos = recoger(cfg)
+        if datos is None:
+            return
     except urllib.error.HTTPError as e:
         log("Shelly respondió con error %s. Revise el servidor y la clave de config.json." % e.code)
         sys.exit(1)
