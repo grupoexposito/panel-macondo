@@ -45,7 +45,7 @@
     7.44,
     19.55,
     16.12,
-    15.6
+    15.64
    ],
    "Pista de pádel": [
     null,
@@ -73,7 +73,7 @@
     5.83,
     6.53,
     6.17,
-    3.54
+    3.55
    ],
    "ICT C y D": [
     null,
@@ -87,7 +87,7 @@
     0.104,
     0.058,
     1.2,
-    0.64
+    0.65
    ]
   }
  },
@@ -117,7 +117,7 @@
   {
    "nombre": "Bomba de achique 2",
    "zona": "Garaje -2",
-   "estado": "Parada · en línea",
+   "estado": "En marcha · en línea",
    "ok": true,
    "kwh": {
     "2026": [
