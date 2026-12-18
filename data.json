@@ -1,10 +1,10 @@
 {
- "lectura": "18/12/2026, 19:00",
+ "lectura": "18/12/2026, 19:42",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   22.92,
+   23.02,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   16.76,
+   16.64,
    "Midiendo",
    0,
    1
@@ -36,7 +36,7 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   81.1,
+   80.8,
    "En línea",
    1,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Incendio 2",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "Sin conexión",
-   0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 22.92,
+   "pot": 23.02,
    "dev": 2341.78,
-   "imp": 17.18,
-   "fecha": "18/12/2026 19:00",
+   "imp": 17.19,
+   "fecha": "18/12/2026 19:42",
    "fases": [
     [
      "L1",
-     7.96,
-     233.12
+     7.92,
+     232.93
     ],
     [
      "L2",
-     7.71,
-     233.25
+     7.68,
+     233.05
     ],
     [
      "L3",
-     7.25,
-     231.82
+     7.42,
+     231.72
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 16.76,
+   "pot": 16.64,
    "dev": 788.48,
-   "imp": 12.03,
-   "fecha": "18/12/2026 19:00",
+   "imp": 12.04,
+   "fecha": "18/12/2026 19:42",
    "fases": [
     [
      "L1",
-     1.67,
-     230.27
+     1.54,
+     230.1
     ],
     [
      "L2",
-     8.15,
-     230.29
+     8.05,
+     230.12
     ],
     [
      "L3",
-     6.94,
-     229.15
+     7.05,
+     228.96
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    15.15
+    15.21
    ],
    "Pista de pádel": [
     null,
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    3.49
+    3.5
    ],
    "ICT C y D": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     1.236
+     1.243
     ]
    }
   }
