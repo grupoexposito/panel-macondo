@@ -13,7 +13,7 @@
     3680,
     2410,
     1390,
-    643.31
+    644.72
    ],
    "CD": [
     null,
@@ -27,7 +27,7 @@
     null,
     null,
     357.54,
-    267.47
+    268.4
    ]
   }
  },
@@ -117,7 +117,7 @@
   {
    "nombre": "Bomba de achique 2",
    "zona": "Garaje -2",
-   "estado": "Parada · en línea",
+   "estado": "En marcha · en línea",
    "ok": true,
    "kwh": {
     "2026": [

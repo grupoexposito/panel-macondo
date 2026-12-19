@@ -1,10 +1,10 @@
 {
- "lectura": "19/12/2026, 11:04",
+ "lectura": "19/12/2026, 11:33",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   -2493.48,
+   -4587.95,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   -1574.68,
+   -2896.15,
    "Midiendo",
    0,
    1
@@ -68,8 +68,8 @@
   [
    "Bomba achique 2",
    "Bombas",
-   0,
-   "Parada",
+   303.0,
+   "En marcha",
    0,
    1
   ],
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Incendio 2",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "Sin conexión",
-   0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": -2493.48,
-   "dev": 2345.96,
+   "pot": -4587.95,
+   "dev": 2347.37,
    "imp": 17.47,
-   "fecha": "19/12/2026 11:04",
+   "fecha": "19/12/2026 11:33",
    "fases": [
     [
      "L1",
-     -827.25,
-     231.89
+     -1525.55,
+     231.79
     ],
     [
      "L2",
-     -835.09,
-     231.81
+     -1536.53,
+     231.62
     ],
     [
      "L3",
-     -831.14,
-     230.45
+     -1525.87,
+     229.97
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": -1574.68,
-   "dev": 790.9,
+   "pot": -2896.15,
+   "dev": 791.83,
    "imp": 12.27,
-   "fecha": "19/12/2026 11:04",
+   "fecha": "19/12/2026 11:33",
    "fases": [
     [
      "L1",
-     -533.27,
-     229.3
+     -897.19,
+     229.16
     ],
     [
      "L2",
-     -524.1,
-     229.1
+     -1003.4,
+     228.85
     ],
     [
      "L3",
-     -517.31,
-     228.04
+     -995.56,
+     227.81
     ]
    ]
   }
@@ -258,7 +258,7 @@
     3680,
     2410,
     1390,
-    643.31
+    644.72
    ],
    "CD": [
     null,
@@ -272,7 +272,7 @@
     null,
     null,
     357.54,
-    267.47
+    268.4
    ]
   }
  },
@@ -362,7 +362,7 @@
   {
    "nombre": "Bomba de achique 2",
    "zona": "Garaje -2",
-   "estado": "Parada · en línea",
+   "estado": "En marcha · en línea",
    "ok": true,
    "kwh": {
     "2026": [
