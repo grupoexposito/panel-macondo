@@ -1,10 +1,10 @@
 {
- "lectura": "20/12/2026, 01:45",
+ "lectura": "20/12/2026, 02:44",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   21.33,
+   19.67,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   17.77,
+   16.86,
    "Midiendo",
    0,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 21.33,
+   "pot": 19.67,
    "dev": 2370.39,
-   "imp": 17.67,
-   "fecha": "20/12/2026 01:45",
+   "imp": 17.69,
+   "fecha": "20/12/2026 02:44",
    "fases": [
     [
      "L1",
-     7.94,
-     231.44
+     7.66,
+     231.94
     ],
     [
      "L2",
-     6.09,
-     230.69
+     5.22,
+     231.32
     ],
     [
      "L3",
-     7.3,
-     229.34
+     6.79,
+     230.13
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 17.77,
+   "pot": 16.86,
    "dev": 804.93,
-   "imp": 12.43,
-   "fecha": "20/12/2026 01:45",
+   "imp": 12.44,
+   "fecha": "20/12/2026 02:44",
    "fases": [
     [
      "L1",
-     3.03,
-     228.61
+     1.93,
+     230.08
     ],
     [
      "L2",
-     7.97,
-     227.91
+     7.85,
+     229.43
     ],
     [
      "L3",
-     6.77,
-     226.74
+     7.08,
+     228.36
     ]
    ]
   }
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    3.77
+    3.78
    ],
    "ICT C y D": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     1.553
+     1.559
     ]
    }
   }
