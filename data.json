@@ -1,10 +1,10 @@
 {
- "lectura": "20/12/2026, 11:32",
+ "lectura": "20/12/2026, 11:59",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   -5902.05,
+   -6558.98,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   -2134.42,
+   -2701.35,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.3,
+   9.2,
    "Encendido",
    0,
    0
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Incendio 2",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "Sin conexión",
-   0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": -5902.05,
-   "dev": 2376.86,
+   "pot": -6558.98,
+   "dev": 2379.47,
    "imp": 17.82,
-   "fecha": "20/12/2026 11:32",
+   "fecha": "20/12/2026 11:59",
    "fases": [
     [
      "L1",
-     -1961.9,
-     232.06
+     -2180.8,
+     231.55
     ],
     [
      "L2",
-     -1972.79,
-     231.95
+     -2192.04,
+     231.55
     ],
     [
      "L3",
-     -1967.36,
-     231.29
+     -2186.14,
+     230.58
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": -2134.42,
-   "dev": 807.75,
+   "pot": -2701.35,
+   "dev": 808.78,
    "imp": 12.55,
-   "fecha": "20/12/2026 11:32",
+   "fecha": "20/12/2026 11:59",
    "fases": [
     [
      "L1",
-     -690.15,
-     230.61
+     -843.25,
+     230.28
     ],
     [
      "L2",
-     -721.81,
-     230.73
+     -930.6,
+     230.4
     ],
     [
      "L3",
-     -722.46,
-     230.14
+     -927.5,
+     229.76
     ]
    ]
   }
@@ -258,7 +258,7 @@
     3680,
     2410,
     1390,
-    674.21
+    676.82
    ],
    "CD": [
     null,
@@ -272,7 +272,7 @@
     null,
     null,
     357.54,
-    284.31
+    285.34
    ]
   }
  },
