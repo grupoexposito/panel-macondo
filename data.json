@@ -1,10 +1,10 @@
 {
- "lectura": "23/12/2026, 19:45",
+ "lectura": "23/12/2026, 20:43",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   16.84,
+   17.12,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   18.04,
+   16.61,
    "Midiendo",
    0,
    1
@@ -36,7 +36,7 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   80.0,
+   80.1,
    "En línea",
    1,
    1
@@ -52,7 +52,7 @@
   [
    "Luz pista pádel",
    "Alumbrado",
-   1642.5,
+   1636.4,
    "Encendida",
    1,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 16.84,
+   "pot": 17.12,
    "dev": 2521.55,
-   "imp": 18.83,
-   "fecha": "23/12/2026 19:45",
+   "imp": 18.84,
+   "fecha": "23/12/2026 20:43",
    "fases": [
     [
      "L1",
-     7.03,
-     232.47
+     7.13,
+     234.0
     ],
     [
      "L2",
-     3.83,
-     232.17
+     3.97,
+     233.82
     ],
     [
      "L3",
-     5.98,
-     230.77
+     6.02,
+     232.25
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 18.04,
+   "pot": 16.61,
    "dev": 884.94,
-   "imp": 13.4,
-   "fecha": "23/12/2026 19:45",
+   "imp": 13.42,
+   "fecha": "23/12/2026 20:43",
    "fases": [
     [
      "L1",
-     3.48,
-     230.62
+     2.06,
+     231.11
     ],
     [
      "L2",
-     7.64,
-     230.54
+     7.65,
+     230.82
     ],
     [
      "L3",
-     6.92,
-     229.48
+     6.9,
+     229.69
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    21.17
+    21.25
    ],
    "Pista de pádel": [
     null,
@@ -304,7 +304,7 @@
     14.96,
     28.54,
     10.75,
-    14.08
+    15.62
    ],
    "ICT A y B": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     2.39
+     2.396
     ]
    }
   }
