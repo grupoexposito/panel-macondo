@@ -1,10 +1,10 @@
 {
- "lectura": "24/12/2026, 17:44",
+ "lectura": "24/12/2026, 18:39",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   -302.79,
+   22.71,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   -353.41,
+   17.97,
    "Midiendo",
    0,
    1
@@ -36,7 +36,7 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   0,
+   79.6,
    "En línea",
    1,
    1
@@ -45,14 +45,14 @@
    "Luz urbanización",
    "Alumbrado",
    0,
-   "Apagada",
+   "Encendida",
    1,
    1
   ],
   [
    "Luz pista pádel",
    "Alumbrado",
-   0,
+   1750.5,
    "Encendida",
    1,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Incendio 2",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "Sin conexión",
-   0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": -302.79,
-   "dev": 2560.76,
-   "imp": 19.08,
-   "fecha": "24/12/2026 17:44",
+   "pot": 22.71,
+   "dev": 2560.82,
+   "imp": 19.11,
+   "fecha": "24/12/2026 18:39",
    "fases": [
     [
      "L1",
-     -100.67,
-     231.56
+     8.23,
+     233.1
     ],
     [
      "L2",
-     -101.87,
-     231.42
+     7.13,
+     232.67
     ],
     [
      "L3",
-     -100.25,
-     230.44
+     7.35,
+     231.36
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": -353.41,
-   "dev": 905.24,
-   "imp": 13.62,
-   "fecha": "24/12/2026 17:44",
+   "pot": 17.97,
+   "dev": 905.36,
+   "imp": 13.64,
+   "fecha": "24/12/2026 18:39",
    "fases": [
     [
      "L1",
-     -202.1,
-     228.58
+     4.49,
+     228.77
     ],
     [
      "L2",
-     -70.55,
-     228.24
+     7.31,
+     228.44
     ],
     [
      "L3",
-     -80.76,
-     227.47
+     6.17,
+     227.27
     ]
    ]
   }
@@ -258,7 +258,7 @@
     3680,
     2410,
     1390,
-    858.11
+    858.16
    ],
    "CD": [
     null,
@@ -272,7 +272,7 @@
     null,
     null,
     357.54,
-    381.8
+    381.93
    ]
   }
  },
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    22.22
+    22.26
    ],
    "Pista de pádel": [
     null,
@@ -304,7 +304,7 @@
     14.96,
     28.54,
     10.75,
-    17.26
+    17.4
    ],
    "ICT A y B": [
     null,
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    4.81
+    4.82
    ],
    "ICT C y D": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     2.523
+     2.528
     ]
    }
   }
