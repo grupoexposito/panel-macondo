@@ -45,7 +45,7 @@
     7.44,
     19.55,
     16.12,
-    22.71
+    22.77
    ],
    "Pista de pádel": [
     null,
@@ -117,7 +117,7 @@
   {
    "nombre": "Bomba de achique 2",
    "zona": "Garaje -2",
-   "estado": "En marcha · en línea",
+   "estado": "Parada · en línea",
    "ok": true,
    "kwh": {
     "2026": [
@@ -132,7 +132,7 @@
      1.78,
      0.937,
      12.67,
-     2.557
+     2.563
     ]
    }
   }
