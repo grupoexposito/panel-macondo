@@ -1,10 +1,10 @@
 {
- "lectura": "26/12/2026, 18:58",
+ "lectura": "26/12/2026, 19:36",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   20.96,
+   18.52,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   14.21,
+   17.99,
    "Midiendo",
    0,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 20.96,
+   "pot": 18.52,
    "dev": 2638.31,
-   "imp": 19.79,
-   "fecha": "26/12/2026 18:58",
+   "imp": 19.8,
+   "fecha": "26/12/2026 19:36",
    "fases": [
     [
      "L1",
-     7.8,
-     232.78
+     7.45,
+     231.74
     ],
     [
      "L2",
-     5.97,
-     232.41
+     4.62,
+     231.42
     ],
     [
      "L3",
-     7.19,
-     230.9
+     6.45,
+     229.74
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 14.21,
+   "pot": 17.99,
    "dev": 946.28,
-   "imp": 14.15,
-   "fecha": "26/12/2026 18:58",
+   "imp": 14.16,
+   "fecha": "26/12/2026 19:36",
    "fases": [
     [
      "L1",
-     0.0,
-     230.71
+     3.67,
+     229.4
     ],
     [
      "L2",
-     7.38,
-     229.99
+     7.63,
+     229.01
     ],
     [
      "L3",
-     6.83,
-     228.68
+     6.69,
+     227.66
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    24.63
+    24.68
    ],
    "Pista de pádel": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     2.777
+     2.783
     ]
    }
   }
