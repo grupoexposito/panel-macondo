@@ -1,10 +1,10 @@
 {
- "lectura": "27/12/2026, 21:32",
+ "lectura": "27/12/2026, 22:04",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   22.13,
+   15.54,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   17.28,
+   17.31,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.2,
+   9.1,
    "Encendido",
    0,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 22.13,
+   "pot": 15.54,
    "dev": 2687.2,
-   "imp": 20.18,
-   "fecha": "27/12/2026 21:32",
+   "imp": 20.19,
+   "fecha": "27/12/2026 22:04",
    "fases": [
     [
      "L1",
-     8.16,
-     233.31
+     6.87,
+     233.45
     ],
     [
      "L2",
-     7.17,
-     232.53
+     3.06,
+     231.99
     ],
     [
      "L3",
-     6.8,
-     230.74
+     5.61,
+     230.93
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 17.28,
+   "pot": 17.31,
    "dev": 976.91,
    "imp": 14.46,
-   "fecha": "27/12/2026 21:32",
+   "fecha": "27/12/2026 22:04",
    "fases": [
     [
      "L1",
-     3.1,
-     229.49
+     3.11,
+     231.17
     ],
     [
      "L2",
-     7.64,
-     228.8
+     7.6,
+     230.34
     ],
     [
      "L3",
-     6.54,
-     227.4
+     6.6,
+     229.21
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    26.01
+    26.06
    ],
    "Pista de pádel": [
     null,
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    5.5
+    5.51
    ],
    "ICT C y D": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     2.899
+     2.903
     ]
    }
   }
