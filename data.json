@@ -1,10 +1,10 @@
 {
- "lectura": "27/12/2026, 23:04",
+ "lectura": "27/12/2026, 23:36",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   18.44,
+   18.48,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   18.24,
+   18.91,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.2,
+   9.1,
    "Encendido",
    0,
    1
@@ -36,7 +36,7 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   80.7,
+   80.9,
    "En línea",
    1,
    1
@@ -53,7 +53,7 @@
    "Luz pista pádel",
    "Alumbrado",
    0,
-   "Encendida",
+   "Apagada",
    1,
    1
   ],
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Incendio 2",
    "CO e incendio",
-   null,
-   "Sin conexión",
    0,
-   0
+   "Sin alarma",
+   1,
+   1
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "Sin conexión",
-   0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 18.44,
+   "pot": 18.48,
    "dev": 2687.2,
-   "imp": 20.21,
-   "fecha": "27/12/2026 23:04",
+   "imp": 20.22,
+   "fecha": "27/12/2026 23:36",
    "fases": [
     [
      "L1",
      7.45,
-     229.7
+     230.74
     ],
     [
      "L2",
-     4.84,
-     228.96
+     4.65,
+     229.7
     ],
     [
      "L3",
-     6.15,
-     227.64
+     6.38,
+     228.15
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 18.24,
+   "pot": 18.91,
    "dev": 976.91,
-   "imp": 14.48,
-   "fecha": "27/12/2026 23:04",
+   "imp": 14.49,
+   "fecha": "27/12/2026 23:36",
    "fases": [
     [
      "L1",
-     4.01,
-     226.34
+     4.85,
+     227.3
     ],
     [
      "L2",
-     7.62,
-     225.67
+     7.55,
+     226.28
     ],
     [
      "L3",
-     6.61,
-     224.73
+     6.51,
+     225.1
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    26.14
+    26.18
    ],
    "Pista de pádel": [
     null,
