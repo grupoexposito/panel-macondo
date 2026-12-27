@@ -1,10 +1,10 @@
 {
- "lectura": "27/12/2026, 23:36",
+ "lectura": "28/12/2026, 00:06",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   18.48,
+   22.35,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   18.91,
+   17.97,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.1,
+   9.2,
    "Encendido",
    0,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 18.48,
+   "pot": 22.35,
    "dev": 2687.2,
-   "imp": 20.22,
-   "fecha": "27/12/2026 23:36",
+   "imp": 20.23,
+   "fecha": "28/12/2026 00:06",
    "fases": [
     [
      "L1",
-     7.45,
-     230.74
+     8.16,
+     232.52
     ],
     [
      "L2",
-     4.65,
-     229.7
+     7.12,
+     231.47
     ],
     [
      "L3",
-     6.38,
-     228.15
+     7.07,
+     230.2
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 18.91,
+   "pot": 17.97,
    "dev": 976.91,
-   "imp": 14.49,
-   "fecha": "27/12/2026 23:36",
+   "imp": 14.5,
+   "fecha": "28/12/2026 00:06",
    "fases": [
     [
      "L1",
-     4.85,
-     227.3
+     3.68,
+     228.37
     ],
     [
      "L2",
-     7.55,
-     226.28
+     7.71,
+     227.6
     ],
     [
      "L3",
-     6.51,
-     225.1
+     6.58,
+     226.36
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    26.18
+    26.22
    ],
    "Pista de pádel": [
     null,
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    5.52
+    5.53
    ],
    "ICT C y D": [
     null,
@@ -385,6 +385,6 @@
  "mes_en_curso": {
   "anio": 2026,
   "mes": 11,
-  "hasta": "27/12/2026"
+  "hasta": "28/12/2026"
  }
 }
