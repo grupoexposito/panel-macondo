@@ -286,9 +286,9 @@ SUPERVISION = {
 
 def tensiones(st):
     """Tensión de cada fase (trifásico) o la única disponible, en voltios."""
-    em = componentes(st, "em:")
-    if em:
-        return [round(float(em[0].get(f + "_voltage") or 0), 1) for f in "abc"]
+    fases = solar(st)["fases"]  # medidores trifásicos, de cualquier generación
+    if fases:
+        return [round(f[2], 1) for f in fases]
     v = tension(st)
     return [] if v is None else [round(v, 1)]
 
