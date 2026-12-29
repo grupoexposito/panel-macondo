@@ -15,7 +15,7 @@
   "e4b32333aaac_": {
    "2026-12": {
     "inicio": 45.098459,
-    "ultimo": 5.929
+    "ultimo": 5.93
    }
   },
   "dcda0cb3d4e8_": {
@@ -27,13 +27,13 @@
   "3030f9e8b0f0_": {
    "2026-12": {
     "inicio": 76.561132,
-    "ultimo": 28.241
+    "ultimo": 28.253
    }
   },
   "98a31676e294_": {
    "2026-12": {
     "inicio": 59.668428999999996,
-    "ultimo": 25.405
+    "ultimo": 25.585
    }
   },
   "3030f9e8c7f0_": {
@@ -51,8 +51,25 @@
  },
  "ultima_conexion": {
   "c8c9a33cd678": "29/12/2026 10:44",
-  "483fdac3e3aa": "29/12/2026 19:57",
-  "3030f9e8b0f0": "29/12/2026 19:57",
-  "98a31676e294": "29/12/2026 19:57"
+  "483fdac3e3aa": "29/12/2026 20:06",
+  "3030f9e8b0f0": "29/12/2026 20:06",
+  "98a31676e294": "29/12/2026 20:06"
+ },
+ "alertas": {
+  "Clima A-B": {
+   "estado": "sin_conexion",
+   "cambio": "29/12/2026 20:06",
+   "detalle": "sin conexión ni tensión"
+  },
+  "Clima C-D": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  },
+  "Urbanización": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  }
  }
 }

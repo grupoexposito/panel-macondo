@@ -1,5 +1,5 @@
 {
- "lectura": "29/12/2026, 19:57",
+ "lectura": "29/12/2026, 20:06",
  "equipos": [
   [
    "Solar A-B",
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   16.23,
+   16.97,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.2,
+   9.1,
    "Encendido",
    0,
    1
@@ -28,7 +28,7 @@
   [
    "Amplificador ICT C y D",
    "ICT y antenas",
-   1.8,
+   1.7,
    "En línea",
    0,
    1
@@ -36,7 +36,7 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   79.9,
+   80.0,
    "En línea",
    1,
    1
@@ -52,7 +52,7 @@
   [
    "Luz pista pádel",
    "Alumbrado",
-   1642.6,
+   0,
    "Encendida",
    1,
    1
@@ -164,26 +164,26 @@
   [
    "Incendio",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Incendio 2",
    "CO e incendio",
+   null,
+   "Sin conexión",
    0,
-   "Sin alarma",
-   1,
-   1
+   0
   ],
   [
    "Complemento LoRa",
    "Comunicaciones",
    null,
-   "En línea",
-   1,
-   1
+   "Sin conexión",
+   0,
+   0
   ],
   [
    "Complemento LoRa 2",
@@ -200,7 +200,7 @@
    "pot": 8.37,
    "dev": 2727.67,
    "imp": 20.74,
-   "fecha": "29/12/2026 19:57",
+   "fecha": "29/12/2026 20:06",
    "fases": [
     [
      "L1",
@@ -221,25 +221,25 @@
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 16.23,
+   "pot": 16.97,
    "dev": 1020.36,
    "imp": 14.95,
-   "fecha": "29/12/2026 19:57",
+   "fecha": "29/12/2026 20:06",
    "fases": [
     [
      "L1",
-     2.16,
-     230.12
+     2.7,
+     229.25
     ],
     [
      "L2",
-     7.24,
-     229.61
+     7.63,
+     229.09
     ],
     [
      "L3",
-     6.83,
-     228.75
+     6.64,
+     228.0
     ]
    ]
   }
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    28.24
+    28.25
    ],
    "Pista de pádel": [
     null,
@@ -304,7 +304,7 @@
     14.96,
     28.54,
     10.75,
-    25.41
+    25.59
    ],
    "ICT A y B": [
     null,
@@ -396,11 +396,11 @@
     "equipo": "Solar C y D",
     "en_linea": true,
     "tension": [
-     230.1,
-     229.6,
-     228.8
+     229.2,
+     229.1,
+     228.0
     ],
-    "ultima_conexion": "29/12/2026 19:57"
+    "ultima_conexion": "29/12/2026 20:06"
    }
   ],
   "Urbanización": [
@@ -408,19 +408,36 @@
     "equipo": "Consumo luz urbanización",
     "en_linea": true,
     "tension": [
-     229.7
+     231.9
     ],
-    "ultima_conexion": "29/12/2026 19:57"
+    "ultima_conexion": "29/12/2026 20:06"
    },
    {
     "equipo": "Luz pista pádel",
     "en_linea": true,
     "tension": [
-     229.1
+     231.3
     ],
-    "ultima_conexion": "29/12/2026 19:57"
+    "ultima_conexion": "29/12/2026 20:06"
    }
   ]
+ },
+ "alertas": {
+  "Clima A-B": {
+   "estado": "sin_conexion",
+   "cambio": "29/12/2026 20:06",
+   "detalle": "sin conexión ni tensión"
+  },
+  "Clima C-D": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  },
+  "Urbanización": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  }
  },
  "mes_en_curso": {
   "anio": 2026,
