@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.1,
+   9.2,
    "Encendido",
    0,
    1
@@ -52,7 +52,7 @@
   [
    "Luz pista pádel",
    "Alumbrado",
-   1642.3,
+   1642.6,
    "Encendida",
    1,
    1
@@ -304,7 +304,7 @@
     14.96,
     28.54,
     10.75,
-    25.38
+    25.41
    ],
    "ICT A y B": [
     null,
@@ -396,7 +396,9 @@
     "equipo": "Solar C y D",
     "en_linea": true,
     "tension": [
-     230.1
+     230.1,
+     229.6,
+     228.8
     ],
     "ultima_conexion": "29/12/2026 19:57"
    }
@@ -414,7 +416,7 @@
     "equipo": "Luz pista pádel",
     "en_linea": true,
     "tension": [
-     229.3
+     229.1
     ],
     "ultima_conexion": "29/12/2026 19:57"
    }
