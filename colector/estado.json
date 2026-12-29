@@ -15,7 +15,7 @@
   "e4b32333aaac_": {
    "2026-12": {
     "inicio": 45.098459,
-    "ultimo": 5.945
+    "ultimo": 5.947
    }
   },
   "dcda0cb3d4e8_": {
@@ -27,7 +27,7 @@
   "3030f9e8b0f0_": {
    "2026-12": {
     "inicio": 76.561132,
-    "ultimo": 28.312
+    "ultimo": 28.4
    }
   },
   "98a31676e294_": {
@@ -45,15 +45,19 @@
   "dcda0cb08904_": {
    "2026-12": {
     "inicio": 40.619175,
-    "ultimo": 3.078
+    "ultimo": 3.084
    }
   }
  },
  "ultima_conexion": {
-  "c8c9a33cd678": "29/12/2026 21:44",
-  "483fdac3e3aa": "29/12/2026 21:44",
+  "c8c9a33cd678": "29/12/2026 21:57",
+  "483fdac3e3aa": "29/12/2026 21:57",
   "3030f9e8b0f0": "29/12/2026 20:15",
-  "98a31676e294": "29/12/2026 21:44"
+  "98a31676e294": "29/12/2026 21:57",
+  "3030f9e8c7f0": "29/12/2026 21:57",
+  "dcda0cb08904": "29/12/2026 21:57",
+  "e4b32333aaac": "29/12/2026 21:57",
+  "dcda0cb3d4e8": "29/12/2026 21:57"
  },
  "alertas": {
   "Clima A-B": {
@@ -67,6 +71,21 @@
    "detalle": "tensión correcta"
   },
   "Urbanización": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  },
+  "Garaje -2 (bombas)": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  },
+  "Telecomunicaciones A-B": {
+   "estado": "ok",
+   "cambio": null,
+   "detalle": "tensión correcta"
+  },
+  "Telecomunicaciones C-D": {
    "estado": "ok",
    "cambio": null,
    "detalle": "tensión correcta"
