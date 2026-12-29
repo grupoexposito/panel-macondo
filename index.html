@@ -273,7 +273,7 @@ let EQ = [
 // Estado de cada planta (actualizar a mano cuando cambie).
 const PLANTAS = [
  {bloque:'Bloques A y B', corto:'Pendiente: conectar string nuevo de ≥ 5.000 W (dic. 2026)', estado:'Entregada antes del verano', aero:'Alimenta la aerotermia comunitaria de A y B', datos:'Con datos desde abril de 2026', pendiente:'Falta conectar un string nuevo de al menos 5.000 W (pendiente de tirar cable, no incluido en la oferta). Se conectará a lo largo de diciembre de 2026.'},
- {bloque:'Bloques C y D', corto:'2 strings desconectados por goteras (21.280 W)', estado:'Entregada después del verano', aero:'Alimenta la aerotermia comunitaria de C y D', datos:'Con datos desde noviembre de 2026', pendiente:'2 strings desconectados por goteras en la cubierta: 2 × 19 placas de 560 W = 21.280 W sin producir hasta reparar las goteras.'}
+ {bloque:'Bloques C y D', corto:'', estado:'Entregada después del verano', aero:'Alimenta la aerotermia comunitaria de C y D', datos:'Con datos desde noviembre de 2026', pendiente:''}
 ];
 // Precio medio mensual de la luz (PVPC, €/kWh sin impuestos, Red Eléctrica / Selectra). null = mes sin cerrar.
 // El ahorro se calcula con el precio mensual más alto del año (precioRef).
@@ -327,28 +327,35 @@ function bars(box, items, cls, unit, dec){
  box.replaceChildren(...items.map(([n,v]) => { const r=el('div','bar'); const t=el('span','trk'); const f=el('span','fil '+(cls||'')); f.style.display='block'; f.style.width=(v/max*100)+'%'; t.append(f); r.append(el('span','',n), t, el('span','val', es(v,dec)+' '+unit)); return r; }));
 }
 
+const conectado = e => e[3]!=='Sin conexión';
+const enLinea = () => EQ.filter(conectado).length;
+// Los medidores dan la producción en negativo (energía que entrega la planta): aquí se muestra en positivo.
+const producida = w => w==null ? null : Math.max(0,-w);
+
 function render(){
- const online = EQ.length, wifi = EQ.filter(e=>e[4]).length, firm = EQ.filter(e=>e[5]).length;
+ const online = enLinea(), wifi = EQ.filter(e=>e[4]).length, firm = EQ.filter(e=>e[5]).length;
  const consumo = EQ.filter(e=>e[1]!=='Energía solar').reduce((a,e)=>a+(e[2]||0),0);
  const ultimo = Math.max(...Object.keys(MESES).map(Number));
  const vertido = suma(MESES[ultimo].AB) + suma(MESES[ultimo].CD);
  const pm = precioRef(ultimo), ahorro = pm==null ? null : vertido*pm;
- const lead = $('#lead'); lead.replaceChildren('Los ', el('b','',String(online)), ' equipos de la comunidad están en línea. En '+ultimo+' las plantas solares han producido ', el('b','',kwh(vertido)), ', consumidos por las aerotermias comunitarias: un ahorro estimado de ', el('b','',eur(ahorro)), ' en la factura eléctrica.');
+ const lead = $('#lead'); lead.replaceChildren(el('b','',String(online)), ' de '+EQ.length+' equipos de la comunidad están en línea. En '+ultimo+' las plantas solares han producido ', el('b','',kwh(vertido)), ', consumidos por las aerotermias comunitarias: un ahorro estimado de ', el('b','',eur(ahorro)), ' en la factura eléctrica.');
  $('#kpis').replaceChildren(...[[es(consumo,1)+' W','Consumo comunitario ahora'],[kwh(vertido),'Producción solar '+ultimo],[eur(ahorro),'Ahorro por producción solar '+ultimo],[online+' de '+EQ.length,'Equipos en línea'],[String(wifi+firm),'Ajustes de mantenimiento en curso']].map(([v,l])=>{const k=el('div','kpi'); k.append(el('div','v',v), el('div','l',l)); return k;}));
- $('#estadoPlantas').replaceChildren(...PLANTAS.map(p=>{ const c=el('div','card'); c.append(el('h3','',p.bloque+' · estado de la planta')); [['Entrega',p.estado],['Destino',p.aero],['Histórico',p.datos]].forEach(([a,v])=>{const r=el('div','r'); r.append(el('span','',a), el('span','',v)); c.append(r);}); const w=el('p','note'); w.style.color='var(--ink)'; w.append(el('b','','Pendiente: '), p.pendiente); c.append(w); return c; }));
+ $('#estadoPlantas').replaceChildren(...PLANTAS.map(p=>{ const c=el('div','card'); c.append(el('h3','',p.bloque+' · estado de la planta')); [['Entrega',p.estado],['Destino',p.aero],['Histórico',p.datos]].forEach(([a,v])=>{const r=el('div','r'); r.append(el('span','',a), el('span','',v)); c.append(r);}); if(p.pendiente){ const w=el('p','note'); w.style.color='var(--ink)'; w.append(el('b','','Pendiente: '), p.pendiente); c.append(w); } return c; }));
  $('#solar').replaceChildren(...SOLAR.map(s=>{
-  const serie = MESES[ultimo][s.bloque.includes('A')?'AB':'CD'];
+  const ab = s.bloque.includes('A'), serie = MESES[ultimo][ab?'AB':'CD'];
+  const eq = EQ.find(e=>e[1]==='Energía solar' && e[0].includes(ab?'A':'C')), on = !eq || conectado(eq);
   const c=el('div','card'); c.append(el('h3','',s.bloque), el('div','lbl','Energía producida en '+ultimo+' (consumida por su aerotermia)'));
   const b=el('div','big', kwh(suma(serie))); c.append(b);
-  [['Ahorro estimado '+ultimo,eur(pm==null?null:suma(serie)*pm)],['Contador del medidor',es(s.dev,2)+' kWh'],['Potencia en la lectura',es(s.pot,2)+' W'],['Energía importada',es(s.imp,2)+' kWh'],['Lectura',s.fecha]].forEach(([a,v])=>{const r=el('div','r'); r.append(el('span','',a), el('span','',v)); c.append(r);});
-  c.append(el('div','lbl','Potencia por fase')); const bx=el('div','bars'); bars(bx, s.fases.map(f=>[f[0]+' · '+es(f[2],1)+' V', f[1]]), 'sol','W',2); c.append(bx); return c;
+  [['Ahorro estimado '+ultimo,eur(pm==null?null:suma(serie)*pm)],['Contador del medidor',es(s.dev,2)+' kWh'],['Producción en la lectura',on?es(producida(s.pot),0)+' W':'Medidor sin conexión'],['Energía importada',es(s.imp,2)+' kWh'],['Lectura',on?s.fecha:'—']].forEach(([a,v])=>{const r=el('div','r'); r.append(el('span','',a), el('span','',v)); c.append(r);});
+  if(!on) return c;
+  c.append(el('div','lbl','Producción por fase')); const bx=el('div','bars'); bars(bx, s.fases.map(f=>[f[0]+' · '+es(f[2],1)+' V', producida(f[1])]), 'sol','W',2); c.append(bx); return c;
  }));
  mensual(ultimo);
  try { pantallaResumen(); } catch(e) { console.error(e); }
  bars($('#consumo'), EQ.filter(e=>e[1]!=='Energía solar' && e[2]!=null).sort((a,b)=>b[2]-a[2]).map(e=>[e[0],e[2]]), '', 'W', 1);
  const sel=$('#zona'); const zonas=[...new Set(EQ.map(e=>e[1]))];
  sel.replaceChildren(new Option('Todas las zonas',''), ...zonas.map(z=>new Option(z,z)));
- const tabla=()=>{ const z=sel.value; $('#tabla').replaceChildren(...EQ.filter(e=>!z||e[1]===z).map(e=>{ const tr=el('tr'); const st=el('td'); st.dataset.l='Estado'; st.append(el('span','tag',e[3])); const cells=[['Equipo',e[0]],['Zona',e[1]]].map(([l,v])=>{const td=el('td','',v); td.dataset.l=l; return td;}); const p=el('td','n',e[2]==null?'—':es(e[2],1)); p.dataset.l='Potencia (W)'; const cn=el('td','','En línea'); cn.dataset.l='Conexión'; tr.append(...cells, st, p, cn); return tr; })); };
+ const tabla=()=>{ const z=sel.value; $('#tabla').replaceChildren(...EQ.filter(e=>!z||e[1]===z).map(e=>{ const tr=el('tr'); const st=el('td'); st.dataset.l='Estado'; st.append(el('span','tag',e[3])); const cells=[['Equipo',e[0]],['Zona',e[1]]].map(([l,v])=>{const td=el('td','',v); td.dataset.l=l; return td;}); const p=el('td','n',e[2]==null?'—':es(e[1]==='Energía solar'?producida(e[2]):e[2],1)); p.dataset.l='Potencia (W)'; const cn=el('td','',conectado(e)?'En línea':'Sin conexión'); cn.dataset.l='Conexión'; tr.append(...cells, st, p, cn); return tr; })); };
  sel.onchange=tabla; tabla();
  const lst=(id,i)=>{ const it=EQ.filter(e=>e[i]); $(id).replaceChildren(...(it.length?it.map(e=>el('li','',e[0])):[el('li','','Ninguno')])); };
  lst('#m-wifi',4); lst('#m-firm',5);
@@ -374,7 +381,7 @@ function mensual(ultimo){
    [['Mes',n+parcial,''],['Bloques A y B',kwh(ab[i]),'n'],['Bloques C y D',kwh(cd[i]),'n'],['Total',kwh(tot[i]),'n'],['Acumulado del año',kwh(acc),'n'],['Ahorro estimado',eur(ah(tot[i])),'n']].forEach(([l,v,c])=>{const td=el('td',c,v); td.dataset.l=l; tr.append(td);}); return tr; }).filter(Boolean);
   const tr=el('tr','tot'); [['Mes','Total '+anio,''],['Bloques A y B',kwh(tAB),'n'],['Bloques C y D',kwh(tCD),'n'],['Total',kwh(tT),'n'],['Acumulado del año','','n'],['Ahorro estimado',eur(ah(tT)),'n']].forEach(([l,v,c])=>{const td=el('td',c,v); td.dataset.l=l; tr.append(td);});
   $('#mtabla').replaceChildren(...filas, tr);
-  $('#mnota').textContent='Las plantas se han entregado por fases: A y B tiene datos desde abril de 2026 y C y D, entregada después del verano, desde noviembre de 2026, por lo que sus cifras no son comparables entre sí. C y D produce hoy con 2 strings desconectados por goteras (21.280 W) y a A y B le falta un string de al menos 5.000 W. Ahorro estimado = energía producida × precio de cálculo de la luz en '+anio+' ('+(pm==null?'—':es(pm,4)+' €/kWh')+', la media mensual del PVPC más alta del año, sin impuestos ni término de potencia, Red Eléctrica). Es lo que habría subido aproximadamente la factura sin esta producción; con impuestos la cifra sería mayor. Los valores en MWh vienen redondeados a 10 kWh. '+(anio===MES_EN_CURSO.anio?'El mes en curso está incompleto. ':'')+'Meses con datos en '+anio+': '+conDatos+'.';
+  $('#mnota').textContent='Las plantas se han entregado por fases: A y B tiene datos desde abril de 2026 y C y D, entregada después del verano, desde noviembre de 2026, por lo que sus cifras no son comparables entre sí. C y D trabajó parte de noviembre y diciembre con placas desconectadas por la reparación de la cubierta; ya están todas conectadas. A A y B le falta un string de al menos 5.000 W. Ahorro estimado = energía producida × precio de cálculo de la luz en '+anio+' ('+(pm==null?'—':es(pm,4)+' €/kWh')+', la media mensual del PVPC más alta del año, sin impuestos ni término de potencia, Red Eléctrica). Es lo que habría subido aproximadamente la factura sin esta producción; con impuestos la cifra sería mayor. Los valores en MWh vienen redondeados a 10 kWh. '+(anio===MES_EN_CURSO.anio?'El mes en curso está incompleto. ':'')+'Meses con datos en '+anio+': '+conDatos+'.';
  };
  $('#ytabla').replaceChildren(...anios.map(a=>{ const d=MESES[a]; const x=suma(d.AB), y=suma(d.CD); const n=d.AB.map((v,i)=>v!=null||d.CD[i]!=null).filter(Boolean).length; const p=precioRef(a); const tr=el('tr'); [['Año',String(a),''],['Bloques A y B',kwh(x),'n'],['Bloques C y D',kwh(y),'n'],['Total',kwh(x+y),'n'],['Precio de cálculo',p==null?'—':es(p,4)+' €/kWh','n'],['Ahorro estimado',eur(p==null?null:(x+y)*p),'n'],['Meses con datos',String(n),'']].forEach(([l,v,c])=>{const td=el('td',c,v); td.dataset.l=l; tr.append(td);}); return tr; }));
  pintar(Number(sel.value));
@@ -465,7 +472,7 @@ function pantallaResumen(){
  const mesN=NOMBRES[M].toLowerCase();
  $('#pxLogo').innerHTML=LOGO;
  $('#pxSub').textContent='Monitorización energética de instalaciones comunes · datos hasta el '+MES_EN_CURSO.hasta;
- const stt=$('#pxStatus'); stt.replaceChildren(el('span','led'), 'Sistema operativo · '+EQ.length+'/'+EQ.length+' equipos en línea');
+ const stt=$('#pxStatus'); stt.replaceChildren(el('span','led'), 'Sistema operativo · '+enLinea()+'/'+EQ.length+' equipos en línea');
  const C=CONSUMOS[A]||{}; const bombasMes=i=>{ const v=BOMBAS.map(b=>(b.kwh[A]||[])[i]); return v.every(x=>x==null)?null:v.reduce((s,x)=>s+(x||0),0); };
  const filas=[...Object.entries(C).map(([n,s])=>[n,s[M],M>0?s[M-1]:null]), ['Bombas de achique',bombasMes(M),M>0?bombasMes(M-1):null]];
  const tm=filas.reduce((s,f)=>s+(f[1]||0),0), tp=filas.reduce((s,f)=>s+(f[2]||0),0);
@@ -485,8 +492,8 @@ function pantallaResumen(){
   if(M>0){ const p=el('div','prev'); const a=el('span',''); a.append(NOMBRES[M-1]+': ', el('b','',kwh(prev))); const b2=el('span',''); b2.append('ahorro ', el('b','',eur(ah(prev)))); p.append(a,b2); f.append(p); }
   const mb=el('div','mb'); mb.setAttribute('aria-hidden','true'); NOMBRES.forEach((n,i)=>{ const b=el('i', i===M?'now':''); b.style.height=(best?((s[i]||0)/best*100):0)+'%'; b.title=n+': '+kwh(s[i]); mb.append(b); });
   const mx=el('div','mx2'); NOMBRES.forEach(n=>mx.append(el('span','',n[0])));
-  const w=el('div','warn'); w.insertAdjacentHTML('beforeend','<svg viewBox="8 8 24 24" aria-hidden="true">'+GLIFOS.warn.replace('fill="#fff"','fill="#ffb648"')+'</svg>'); w.append(pl.corto);
-  f.append(mb,mx,w); c.append(f); return c;
+  const w=el('div','warn'); w.insertAdjacentHTML('beforeend','<svg viewBox="8 8 24 24" aria-hidden="true">'+GLIFOS.warn.replace('fill="#fff"','fill="#ffb648"')+'</svg>'); w.append(pl.corto||'');
+  f.append(mb,mx); if(pl.corto) f.append(w); c.append(f); return c;
  }));
  const ICO={'Alumbrado urbanización':['bulb','#ffe9a8','#d98a16'],'Pista de pádel':['padel','#c6f7a8','#3b9a2a'],'ICT A y B':['ant','#e0d2ff','#6a46c9'],'ICT C y D':['ant','#e0d2ff','#6a46c9'],'Bombas de achique':['drop','#bfe3ff','#2a6fb8']};
  const mx=Math.max(1,...filas.map(f=>Math.max(f[1]||0,f[2]||0)));
