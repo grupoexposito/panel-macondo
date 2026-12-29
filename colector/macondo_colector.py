@@ -311,6 +311,44 @@ def supervisar(estados, nombres, estado, ahora):
     return salida
 
 
+TENSION_MIN, TENSION_MAX = 213.9, 246.1  # 230 V ± 7 %
+
+
+def evaluar(equipos):
+    """Resume una zona: (clave del estado, detalle). La zona solo cae si no responde ninguno de sus equipos."""
+    en_linea = [e for e in equipos if e["en_linea"]]
+    if not en_linea:
+        return "sin_conexion", "sin conexión ni tensión"
+    malas, sin_dato = [], []
+    for e in en_linea:
+        if not e["tension"]:
+            sin_dato.append(e["equipo"])
+        for i, v in enumerate(e["tension"], 1):
+            if v < TENSION_MIN or v > TENSION_MAX:
+                tipo = "falta" if v < 100 else ("baja" if v < TENSION_MIN else "alta")
+                malas.append((e["equipo"], i, tipo, v))
+    if malas:
+        return ("tension:" + ",".join("%s-%d-%s" % m[:3] for m in malas),
+                "; ".join("%s, fase %d %s (%.1f V)" % m for m in malas))
+    if sin_dato and len(sin_dato) == len(en_linea):
+        return "sin_dato", "en línea pero sin dato de tensión"
+    return "ok", "tensión correcta"
+
+
+def alertas(supervision, estado, ahora):
+    """Estado de cada zona y momento en que cambió por última vez (el aviso se manda solo en el cambio)."""
+    previo = estado.setdefault("alertas", {})
+    for zona, equipos in supervision.items():
+        clave, detalle = evaluar(equipos)
+        ant = previo.get(zona)
+        if ant is None or ant["estado"] != clave:
+            # La primera vez que se vigila una zona que está bien no cuenta como cambio.
+            cambio = None if (ant is None and clave == "ok") else ahora.strftime("%d/%m/%Y %H:%M")
+            previo[zona] = {"estado": clave, "cambio": cambio}
+        previo[zona]["detalle"] = detalle
+    return json.loads(json.dumps(previo))
+
+
 # ---------------------------------------------------------------- Programa principal
 
 def recoger(cfg):
@@ -393,6 +431,7 @@ def recoger(cfg):
         hist["bombas"] = bombas
     guardar_json(HISTORICO, hist)
     supervision = supervisar(estados, {d["id"]: d["nombre"] for d in reversed(disp)}, estado, ahora)
+    avisos = alertas(supervision, estado, ahora)
     guardar_json(ESTADO, estado)
 
     datos = {
@@ -403,6 +442,7 @@ def recoger(cfg):
         "consumos": consumos,
         "bombas": bombas,
         "supervision": supervision,
+        "alertas": avisos,
         "mes_en_curso": {"anio": anio, "mes": mes, "hasta": ahora.strftime("%d/%m/%Y")},
     }
     return datos
