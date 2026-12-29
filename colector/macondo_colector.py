@@ -281,6 +281,9 @@ SUPERVISION = {
     "Clima A-B": ["c8c9a33cd678"],
     "Clima C-D": ["483fdac3e3aa"],
     "Urbanización": ["3030f9e8b0f0", "98a31676e294"],
+    "Garaje -2 (bombas)": ["3030f9e8c7f0", "dcda0cb08904"],
+    "Telecomunicaciones A-B": ["e4b32333aaac"],
+    "Telecomunicaciones C-D": ["dcda0cb3d4e8"],
 }
 
 
@@ -342,8 +345,8 @@ def alertas(supervision, estado, ahora):
         clave, detalle = evaluar(equipos)
         ant = previo.get(zona)
         if ant is None or ant["estado"] != clave:
-            # La primera vez que se vigila una zona que está bien no cuenta como cambio.
-            cambio = None if (ant is None and clave == "ok") else ahora.strftime("%d/%m/%Y %H:%M")
+            # La primera vez que se vigila una zona que está bien, o cuyo equipo no mide tensión, no cuenta como cambio.
+            cambio = None if (ant is None and clave in ("ok", "sin_dato")) else ahora.strftime("%d/%m/%Y %H:%M")
             previo[zona] = {"estado": clave, "cambio": cambio}
         previo[zona]["detalle"] = detalle
     return json.loads(json.dumps(previo))

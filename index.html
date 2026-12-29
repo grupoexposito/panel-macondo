@@ -94,7 +94,23 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--mute)}
 tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l) ": ";color:var(--mute)}}
 </style>
+<style>
+.alarma{background:#c81e3a;color:#fff;padding:14px 0;font-size:17px}
+.alarma b{display:block;font-size:20px}.alarma div div{margin-top:4px}
+.aviso{background:#ffb648;color:#2b1a00;padding:12px 0}
+.vz{border-width:2px}.vz.mal{border-color:#c81e3a;background:light-dark(#ffeef1,#3b1220)}
+.vz h3{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.vt{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#17734c,#3ccf8e);color:light-dark(#fff,#06231a)}
+.vt.mal{background:#c81e3a;color:#fff}.vt.gris{background:light-dark(#5b6f85,#9db4cc);color:light-dark(#fff,#06182b)}
+.vf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.vf b{font-size:20px;font-variant-numeric:tabular-nums}.vf.mal b{color:light-dark(#b3142f,#ff9bb0)}
+.vg{grid-column:1/-1;height:8px;border-radius:4px;position:relative;background:linear-gradient(90deg,#c81e3a55 0 23.2%,#3ccf8e88 23.2% 76.8%,#c81e3a55 76.8%)}
+.vg i{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.status.mal{background:#c81e3a;border-color:#ff8fa3;color:#fff}.status.mal .led{background:#fff;box-shadow:none}
+.status.ama{background:rgba(255,182,72,.2);border-color:#ffb648;color:#ffe2ad}.status.ama .led{background:#ffb648;box-shadow:none}
+</style>
 <div id="app" hidden>
+<div id="alarma" role="alert"></div>
 <header class="top">
  <div class="wrap">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div class="brand">Grupo Expósito · Control de comunidades</div><button class="out" id="salir">Salir</button></div>
@@ -205,6 +221,13 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
   </div>
   <div class="pf" id="pxFoot"></div>
  </div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Tensión eléctrica por zonas</h2>
+ <p class="sub" id="vsub"></p>
+ <div class="grid" id="tension"></div>
+ <p class="note">Una zona sale en rojo si le falta tensión o una fase, si la tensión sale del margen admisible o si ninguno de sus equipos comunica. Sin comunicación puede haber un corte de suministro o solo un fallo de Internet: Grupo Expósito lo comprueba.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -352,6 +375,7 @@ function render(){
  }));
  mensual(ultimo);
  try { pantallaResumen(); } catch(e) { console.error(e); }
+ try { tensiones(); } catch(e) { console.error(e); }
  bars($('#consumo'), EQ.filter(e=>e[1]!=='Energía solar' && e[2]!=null).sort((a,b)=>b[2]-a[2]).map(e=>[e[0],e[2]]), '', 'W', 1);
  const sel=$('#zona'); const zonas=[...new Set(EQ.map(e=>e[1]))];
  sel.replaceChildren(new Option('Todas las zonas',''), ...zonas.map(z=>new Option(z,z)));
@@ -360,6 +384,45 @@ function render(){
  const lst=(id,i)=>{ const it=EQ.filter(e=>e[i]); $(id).replaceChildren(...(it.length?it.map(e=>el('li','',e[0])):[el('li','','Ninguno')])); };
  lst('#m-wifi',4); lst('#m-firm',5);
  $('#pie').textContent='Datos de los equipos Shelly de la comunidad, lectura del '+LECTURA+'. Grupo Expósito · CC Domosat S.L.';
+}
+
+// ---------- Tensión por zonas y alarmas ----------
+let SUPERVISION = {}, ALERTAS = {};
+const V_MIN = 213.9, V_MAX = 246.1, HORAS_VIEJO = 3; // 230 V ± 7 %
+const fueraV = v => v<V_MIN || v>V_MAX;
+const textoV = v => v<100 ? 'Sin tensión' : v<V_MIN ? 'Tensión baja' : v>V_MAX ? 'Tensión alta' : 'Correcta';
+function antiguedad(){ // horas desde la última lectura
+ const m=LECTURA.match(/(\d+)\/(\d+)\/(\d+), (\d+):(\d+)/); if(!m) return 0;
+ return (Date.now()-new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]))/36e5;
+}
+function estadoZona(equipos){
+ const on=equipos.filter(e=>e.en_linea);
+ if(!on.length) return {mal:true, txt:'Sin tensión o sin conexión'};
+ const vs=on.flatMap(e=>e.tension||[]), malas=vs.filter(fueraV);
+ if(malas.length) return {mal:true, txt:[...new Set(malas.map(textoV))].map((t,i)=>i?t.toLowerCase():t).join(' y ')};
+ return vs.length ? {mal:false, txt:'Correcta'} : {mal:false, gris:true, txt:'En línea, sin medida'};
+}
+function tensiones(){
+ const zonas=Object.entries(SUPERVISION).map(([z,eq])=>({z,eq,a:ALERTAS[z]||{},...estadoZona(eq)}));
+ const viejo=antiguedad()>HORAS_VIEJO, malas=viejo?[]:zonas.filter(x=>x.mal), box=$('#alarma'); box.className=''; box.replaceChildren();
+ if(malas.length||viejo){
+  const w=el('div','wrap'); box.className=viejo?'aviso':'alarma';
+  if(viejo) w.append(el('b','','Datos sin actualizar desde el '+LECTURA),el('div','','Los valores pueden no reflejar el estado actual.'));
+  else { w.append(el('b','','Alarma eléctrica en '+malas.length+(malas.length>1?' zonas':' zona'))); malas.forEach(x=>w.append(el('div','',x.z+': '+x.txt.toLowerCase()+(x.a.cambio?', detectado el '+x.a.cambio:'')))); }
+  box.append(w);
+ }
+ $('#vsub').textContent='Lectura del '+LECTURA+'. Margen admisible: de '+es(V_MIN,1)+' V a '+es(V_MAX,1)+' V.';
+ $('#tension').replaceChildren(...(zonas.length?zonas.map(x=>{
+  const mal=x.mal&&!viejo, c=el('div','card vz'+(mal?' mal':'')), h=el('h3','',x.z);
+  h.append(el('span','vt'+(viejo||x.gris?' gris':mal?' mal':''), viejo?'Sin actualizar':x.txt)); c.append(h);
+  x.eq.forEach(e=>{ const v=e.tension||[];
+   if(!e.en_linea||!v.length){ const r=el('div','vf'+(e.en_linea||!x.mal?'':' mal')); r.append(el('span','',e.equipo), el('span','',e.en_linea?'Sin medida de tensión':'Sin conexión')); if(!e.en_linea&&e.ultima_conexion) r.append(el('span','lbl','Última conexión: '+e.ultima_conexion)); c.append(r); return; }
+   v.forEach((t,i)=>{ const r=el('div','vf'+(fueraV(t)?' mal':'')), g=el('div','vg'), m=el('i'); m.style.left=Math.max(0,Math.min(100,(t-200)/60*100))+'%'; g.append(m);
+    r.append(el('span','',(v.length>1?'Fase L'+(i+1):e.equipo)+(fueraV(t)?' · '+textoV(t):'')), el('b','',es(t,1)+' V'), g); c.append(r); }); });
+  if(!x.mal&&x.a.cambio) c.append(el('p','note','Suministro correcto desde el '+x.a.cambio+'.'));
+  return c; }):[el('div','card','Todavía no hay datos de tensión. Aparecerán con la próxima lectura.')]));
+ const s=$('#pxStatus'); s.classList.toggle('mal',!!malas.length); s.classList.toggle('ama',viejo);
+ if(malas.length||viejo) s.replaceChildren(el('span','led'), viejo?'Datos sin actualizar':'Alarma eléctrica: '+malas.map(x=>x.z).join(', '));
 }
 
 function mensual(ultimo){
@@ -526,6 +589,8 @@ function aplicarDatos(d){
  if(typeof d.lectura==='string') LECTURA = d.lectura;
  if(Array.isArray(d.equipos) && d.equipos.length) EQ = d.equipos;
  if(Array.isArray(d.solar) && d.solar.length) SOLAR = d.solar;
+ if(d.supervision) SUPERVISION = d.supervision;
+ if(d.alertas) ALERTAS = d.alertas;
  if(d.meses) MESES = fusionar(MESES, d.meses);
  if(d.consumos) CONSUMOS = fusionar(CONSUMOS, d.consumos);
  if(Array.isArray(d.bombas) && d.bombas.length) BOMBAS = d.bombas;
