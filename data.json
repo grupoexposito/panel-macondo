@@ -1,5 +1,5 @@
 {
- "lectura": "29/12/2026, 17:34",
+ "lectura": "29/12/2026, 18:23",
  "equipos": [
   [
    "Solar A-B",
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   -664.9,
+   -57.02,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.1,
+   9.2,
    "Encendido",
    0,
    1
@@ -36,23 +36,23 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
+   null,
+   "Sin conexión",
    0,
-   "En línea",
-   1,
-   1
+   0
   ],
   [
    "Luz urbanización",
    "Alumbrado",
    0,
-   "Apagada",
+   "Encendida",
    1,
    1
   ],
   [
    "Luz pista pádel",
    "Alumbrado",
-   0,
+   1669.4,
    "Encendida",
    1,
    1
@@ -200,7 +200,7 @@
    "pot": 8.37,
    "dev": 2727.67,
    "imp": 20.74,
-   "fecha": "29/12/2026 17:34",
+   "fecha": "29/12/2026 18:23",
    "fases": [
     [
      "L1",
@@ -221,25 +221,25 @@
   },
   {
    "bloque": "Bloques C y D",
-   "pot": -664.9,
-   "dev": 1020.07,
-   "imp": 14.9,
-   "fecha": "29/12/2026 17:34",
+   "pot": -57.02,
+   "dev": 1020.33,
+   "imp": 14.91,
+   "fecha": "29/12/2026 18:23",
    "fases": [
     [
      "L1",
-     -287.66,
-     230.08
+     -123.49,
+     230.98
     ],
     [
      "L2",
-     -184.78,
-     229.94
+     37.01,
+     229.92
     ],
     [
      "L3",
-     -192.46,
-     228.6
+     29.46,
+     229.11
     ]
    ]
   }
@@ -272,7 +272,7 @@
     null,
     null,
     357.54,
-    521.87
+    522.13
    ]
   }
  },
@@ -290,7 +290,7 @@
     7.44,
     19.55,
     16.12,
-    28.1
+    28.11
    ],
    "Pista de pádel": [
     null,
@@ -304,7 +304,7 @@
     14.96,
     28.54,
     10.75,
-    22.22
+    22.86
    ],
    "ICT A y B": [
     null,
