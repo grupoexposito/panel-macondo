@@ -274,6 +274,43 @@ def semilla_de(hist, grupo, anio, clave, mes):
         return None
 
 
+# ---------------------------------------------------------------- Supervisión de tensión
+
+# Equipos que indican si hay suministro en cada zona vigilada (los lee el supervisor de avisos).
+SUPERVISION = {
+    "Clima A-B": ["c8c9a33cd678"],
+    "Clima C-D": ["483fdac3e3aa"],
+    "Urbanización": ["3030f9e8b0f0", "98a31676e294"],
+}
+
+
+def tensiones(st):
+    """Tensión de cada fase (trifásico) o la única disponible, en voltios."""
+    em = componentes(st, "em:")
+    if em:
+        return [round(float(em[0].get(f + "_voltage") or 0), 1) for f in "abc"]
+    v = tension(st)
+    return [] if v is None else [round(v, 1)]
+
+
+def supervisar(estados, nombres, estado, ahora):
+    """Suministro por zona. De los equipos sin conexión no se da tensión: su última lectura ya no vale."""
+    vistos = estado.setdefault("ultima_conexion", {})
+    salida = {}
+    for zona, ids in SUPERVISION.items():
+        lista = []
+        for did in ids:
+            dev = estados.get(did) or {}
+            en_linea = bool(dev.get("online"))
+            if en_linea:
+                vistos[did] = ahora.strftime("%d/%m/%Y %H:%M")
+            lista.append({"equipo": nombres.get(did, did), "en_linea": en_linea,
+                          "tension": tensiones(dev.get("status") or {}) if en_linea else [],
+                          "ultima_conexion": vistos.get(did)})
+        salida[zona] = lista
+    return salida
+
+
 # ---------------------------------------------------------------- Programa principal
 
 def recoger(cfg):
@@ -355,6 +392,7 @@ def recoger(cfg):
     if bombas:
         hist["bombas"] = bombas
     guardar_json(HISTORICO, hist)
+    supervision = supervisar(estados, {d["id"]: d["nombre"] for d in reversed(disp)}, estado, ahora)
     guardar_json(ESTADO, estado)
 
     datos = {
@@ -364,6 +402,7 @@ def recoger(cfg):
         "meses": meses,
         "consumos": consumos,
         "bombas": bombas,
+        "supervision": supervision,
         "mes_en_curso": {"anio": anio, "mes": mes, "hasta": ahora.strftime("%d/%m/%Y")},
     }
     return datos
