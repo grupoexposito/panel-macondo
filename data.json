@@ -1,10 +1,10 @@
 {
- "lectura": "30/12/2026, 03:49",
+ "lectura": "30/12/2026, 04:38",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   24.35,
+   24.17,
    "Midiendo",
    0,
    0
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   15.6,
+   15.67,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.1,
+   9.2,
    "Encendido",
    0,
    1
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": 24.35,
+   "pot": 24.17,
    "dev": 0,
-   "imp": 0.15,
-   "fecha": "30/12/2026 03:49",
+   "imp": 0.17,
+   "fecha": "30/12/2026 04:38",
    "fases": [
     [
      "L1",
-     8.69,
-     234.67
+     8.56,
+     234.52
     ],
     [
      "L2",
-     7.83,
-     234.27
+     7.99,
+     234.13
     ],
     [
      "L3",
-     7.83,
-     232.24
+     7.62,
+     232.06
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": 15.6,
+   "pot": 15.67,
    "dev": 1020.36,
-   "imp": 15.08,
-   "fecha": "30/12/2026 03:49",
+   "imp": 15.09,
+   "fecha": "30/12/2026 04:38",
    "fases": [
     [
      "L1",
-     1.62,
-     231.48
+     1.76,
+     231.14
     ],
     [
      "L2",
-     7.37,
-     230.87
+     7.42,
+     230.55
     ],
     [
      "L3",
-     6.61,
-     229.26
+     6.49,
+     228.88
     ]
    ]
   }
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    6.0
+    6.01
    ],
    "ICT C y D": [
     null,
@@ -388,11 +388,11 @@
     "equipo": "Solar A-B",
     "en_linea": true,
     "tension": [
-     234.7,
-     234.3,
-     232.2
+     234.5,
+     234.1,
+     232.1
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ],
   "Clima C-D": [
@@ -400,11 +400,11 @@
     "equipo": "Solar C y D",
     "en_linea": true,
     "tension": [
-     231.5,
-     230.9,
-     229.3
+     231.1,
+     230.6,
+     228.9
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ],
   "Urbanización": [
@@ -418,9 +418,9 @@
     "equipo": "Luz pista pádel",
     "en_linea": true,
     "tension": [
-     232.5
+     232.7
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ],
   "Garaje -2 (bombas)": [
@@ -428,9 +428,9 @@
     "equipo": "Bomba achique",
     "en_linea": true,
     "tension": [
-     234.0
+     234.1
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    },
    {
     "equipo": "Bomba achique 2",
@@ -438,7 +438,7 @@
     "tension": [
      231.9
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ],
   "Telecomunicaciones A-B": [
@@ -446,9 +446,9 @@
     "equipo": "Amplificador ICT A y B",
     "en_linea": true,
     "tension": [
-     234.2
+     234.4
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ],
   "Telecomunicaciones C-D": [
@@ -456,9 +456,9 @@
     "equipo": "Amplificador ICT C y D",
     "en_linea": true,
     "tension": [
-     234.7
+     234.9
     ],
-    "ultima_conexion": "30/12/2026 03:49"
+    "ultima_conexion": "30/12/2026 04:38"
    }
   ]
  },
