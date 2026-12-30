@@ -1,10 +1,10 @@
 {
- "lectura": "30/12/2026, 15:37",
+ "lectura": "30/12/2026, 16:33",
  "equipos": [
   [
    "Solar A-B",
    "Energía solar",
-   -4605.16,
+   -3848.62,
    "Midiendo",
    0,
    1
@@ -12,7 +12,7 @@
   [
    "Solar C y D",
    "Energía solar",
-   -4501.59,
+   -3609.34,
    "Midiendo",
    0,
    1
@@ -20,7 +20,7 @@
   [
    "Amplificador ICT A y B",
    "ICT y antenas",
-   9.2,
+   9.1,
    "Encendido",
    0,
    1
@@ -28,7 +28,7 @@
   [
    "Amplificador ICT C y D",
    "ICT y antenas",
-   1.8,
+   1.7,
    "En línea",
    0,
    1
@@ -36,10 +36,10 @@
   [
    "Consumo luz urbanización",
    "Alumbrado",
-   null,
-   "Sin conexión",
    0,
-   0
+   "En línea",
+   1,
+   1
   ],
   [
    "Luz urbanización",
@@ -197,49 +197,49 @@
  "solar": [
   {
    "bloque": "Bloques A y B",
-   "pot": -4605.16,
-   "dev": 40.47,
+   "pot": -3848.62,
+   "dev": 44.63,
    "imp": 0.27,
-   "fecha": "30/12/2026 15:37",
+   "fecha": "30/12/2026 16:33",
    "fases": [
     [
      "L1",
-     -1530.66,
-     234.15
+     -1280.2,
+     231.98
     ],
     [
      "L2",
-     -1543.14,
-     234.83
+     -1289.69,
+     232.07
     ],
     [
      "L3",
-     -1531.36,
-     232.35
+     -1278.73,
+     230.15
     ]
    ]
   },
   {
    "bloque": "Bloques C y D",
-   "pot": -4501.59,
-   "dev": 1053.93,
+   "pot": -3609.34,
+   "dev": 1057.76,
    "imp": 15.16,
-   "fecha": "30/12/2026 15:37",
+   "fecha": "30/12/2026 16:33",
    "fases": [
     [
      "L1",
-     -1335.88,
-     231.35
+     -1091.47,
+     229.47
     ],
     [
      "L2",
-     -1592.39,
-     231.89
+     -1260.98,
+     229.86
     ],
     [
      "L3",
-     -1573.32,
-     229.57
+     -1256.89,
+     228.13
     ]
    ]
   }
@@ -258,7 +258,7 @@
     3680,
     2410,
     1390,
-    1127.54
+    1131.7
    ],
    "CD": [
     null,
@@ -272,7 +272,7 @@
     null,
     null,
     357.54,
-    555.73
+    559.56
    ]
   }
  },
@@ -318,7 +318,7 @@
     5.83,
     6.53,
     6.17,
-    6.11
+    6.12
    ],
    "ICT C y D": [
     null,
@@ -377,7 +377,7 @@
      1.78,
      0.937,
      12.67,
-     3.137
+     3.144
     ]
    }
   }
@@ -388,11 +388,11 @@
     "equipo": "Solar A-B",
     "en_linea": true,
     "tension": [
-     234.2,
-     234.8,
-     232.3
+     232.0,
+     232.1,
+     230.2
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ],
   "Clima C-D": [
@@ -400,27 +400,29 @@
     "equipo": "Solar C y D",
     "en_linea": true,
     "tension": [
-     231.3,
-     231.9,
-     229.6
+     229.5,
+     229.9,
+     228.1
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ],
   "Urbanización": [
    {
     "equipo": "Consumo luz urbanización",
-    "en_linea": false,
-    "tension": [],
-    "ultima_conexion": "30/12/2026 12:56"
+    "en_linea": true,
+    "tension": [
+     232.8
+    ],
+    "ultima_conexion": "30/12/2026 16:33"
    },
    {
     "equipo": "Luz pista pádel",
     "en_linea": true,
     "tension": [
-     233.1
+     232.1
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ],
   "Garaje -2 (bombas)": [
@@ -428,9 +430,9 @@
     "equipo": "Bomba achique",
     "en_linea": true,
     "tension": [
-     234.5
+     233.5
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    },
    {
     "equipo": "Bomba achique 2",
@@ -438,7 +440,7 @@
     "tension": [
      231.9
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ],
   "Telecomunicaciones A-B": [
@@ -446,9 +448,9 @@
     "equipo": "Amplificador ICT A y B",
     "en_linea": true,
     "tension": [
-     234.6
+     233.2
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ],
   "Telecomunicaciones C-D": [
@@ -456,9 +458,9 @@
     "equipo": "Amplificador ICT C y D",
     "en_linea": true,
     "tension": [
-     234.2
+     232.9
     ],
-    "ultima_conexion": "30/12/2026 15:37"
+    "ultima_conexion": "30/12/2026 16:33"
    }
   ]
  },
